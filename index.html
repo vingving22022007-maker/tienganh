@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cooking Mama - English Pronunciation Master 🍳</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Fredoka One', cursive, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .game-card {
+            background: #ffffff;
+            border: 8px solid #fd79a8;
+            border-radius: 30px;
+            width: 480px;
+            padding: 25px;
+            box-shadow: 0 15px 0 #e84393, 0 20px 25px rgba(0,0,0,0.15);
+            text-align: center;
+            position: relative;
+        }
+
+        .mama-header {
+            background: #fd79a8;
+            color: white;
+            padding: 12px;
+            border-radius: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px #e84393;
+        }
+
+        .start-screen {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .input-group {
+            text-align: left;
+        }
+
+        .input-group label {
+            font-weight: bold;
+            color: #2d3436;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .input-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 3px solid #fd79a8;
+            border-radius: 15px;
+            font-size: 16px;
+            outline: none;
+            background: #fff5f5;
+        }
+
+        .input-control:focus {
+            border-color: #e84393;
+        }
+
+        .btn-start {
+            background: #00b894;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #008f72;
+            transition: all 0.1s;
+            margin-top: 10px;
+        }
+
+        .btn-start:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #008f72;
+        }
+
+        .game-screen {
+            display: none;
+        }
+
+        .player-info-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffeaa7;
+            padding: 8px 15px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: #d63031;
+        }
+
+        .recipe-display {
+            background: #fff5f5;
+            border: 3px dashed #ff7675;
+            padding: 15px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+        }
+
+        .ingredient-img {
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 4px solid #fd79a8;
+            margin: 10px 0;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+
+        .word-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin: 5px 0 0 0;
+        }
+
+        .target-word {
+            font-size: 32px;
+            color: #d63031;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        /* Styling riêng cho hiển thị chi tiết âm đúng/sai */
+        .char-correct {
+            color: #00b894;
+            background: #e6fffb;
+            padding: 0 2px;
+            border-radius: 4px;
+        }
+
+        .char-wrong {
+            color: #d63031;
+            background: #ffe0e0;
+            text-decoration: underline;
+            padding: 0 2px;
+            border-radius: 4px;
+        }
+
+        .ipa-text {
+            font-size: 18px;
+            color: #0984e3;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-family: Arial, sans-serif;
+        }
+
+        .btn-audio {
+            background: #74b9ff;
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #0984e3;
+            transition: all 0.1s;
+        }
+
+        .btn-audio:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #0984e3;
+        }
+
+        .score-bar-container {
+            width: 100%;
+            background-color: #dfe6e9;
+            border-radius: 20px;
+            height: 22px;
+            margin: 10px 0;
+            overflow: hidden;
+            border: 2px solid #b2bec3;
+        }
+
+        .score-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff7675, #00b894);
+            border-radius: 20px;
+            transition: width 0.5s ease-in-out;
+        }
+
+        .accuracy-text {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2d3436;
+        }
+
+        .mama-feedback {
+            font-size: 16px;
+            font-weight: bold;
+            color: #636e72;
+            min-height: 28px;
+            margin-bottom: 12px;
+        }
+
+        .btn-speak {
+            background-color: #00b894;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #008f72;
+            transition: all 0.1s;
+            width: 100%;
+        }
+
+        .btn-speak:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #008f72;
+        }
+
+        .btn-speak.listening {
+            background-color: #d63031;
+            box-shadow: 0 6px 0 #b22222;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .result-box {
+            margin-top: 12px;
+            font-size: 15px;
+            color: #636e72;
+            background: #f1f2f6;
+            padding: 10px;
+            border-radius: 12px;
+            line-height: 1.5;
+        }
+
+        .btn-restart {
+            background: #fd79a8;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #e84393;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="game-card">
+    <div class="mama-header">👩‍🍳 Cooking Mama English</div>
+
+    <div id="start-screen" class="start-screen">
+        <div class="input-group">
+            <label for="player-name">👤 Tên đầu bếp của bạn:</label>
+            <input type="text" id="player-name" class="input-control" placeholder="Nhập tên của bạn..." value="Little Chef">
+        </div>
+
+        <div class="input-group">
+            <label for="difficulty-level">🎯 Chọn độ khó:</label>
+            <select id="difficulty-level" class="input-control">
+                <option value="easy">🟢 Dễ (Từ đơn giản - Cần 60% chính xác)</option>
+                <option value="medium" selected>🟡 Trung bình (Từ phổ biến - Cần 75% chính xác)</option>
+                <option value="hard">🔴 Khó (Từ dài & Cụm từ - Cần 85% chính xác)</option>
+            </select>
+        </div>
+
+        <button class="btn-start" onclick="startGame()">▶ BẮT ĐẦU NẤU ĂN</button>
+    </div>
+
+    <div id="game-screen" class="game-screen">
+        <div class="player-info-bar">
+            <span>👩‍🍳 Chef: <span id="display-name" style="color: #0984e3;">-</span></span>
+            <span>⭐ Mức độ: <span id="display-level" style="color: #d63031;">-</span></span>
+        </div>
+
+        <div class="recipe-display">
+            <h3 id="step-title" style="margin: 5px 0; color: #2d3436;">Bước 1</h3>
+            <img id="ingredient-img" class="ingredient-img" src="" alt="Nguyên liệu">
+            
+            <div class="word-container">
+                <div class="target-word" id="target-word">LOADING...</div>
+                <button class="btn-audio" id="audio-btn" onclick="playSampleAudio()" title="Nghe phát âm mẫu">🔊</button>
+            </div>
+            
+            <div class="ipa-text" id="ipa-text">/.../</div>
+            <div id="instruction" style="color: #636e72; font-size: 13px;">Hãy đọc từ trên để chế biến món ăn!</div>
+        </div>
+
+        <div class="accuracy-text">Độ chính xác: <span id="accuracy-percent">0%</span></div>
+        <div class="score-bar-container">
+            <div class="score-bar" id="score-bar"></div>
+        </div>
+
+        <div class="mama-feedback" id="mama-feedback">"Are you ready?"</div>
+
+        <button class="btn-speak" id="mic-btn" onclick="toggleListening()">🎤 BẮT ĐẦU ĐỌC</button>
+
+        <div class="result-box">
+            <div>Nghe được: <i id="user-said" style="color: #0984e3; font-weight: bold;">...</i></div>
+            <div id="analysis-detail" style="margin-top: 5px; font-size: 13px;"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const recipesData = {
+        easy: [
+            { word: "egg", ipa: "/eɡ/", step: "Crack an egg 🥚", img: "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=400&q=80" },
+            { word: "milk", ipa: "/mɪlk/", step: "Pour fresh milk 🥛", img: "https://images.unsplash.com/photo-1563636619-e9143da7973b?w=400&q=80" },
+            { word: "fish", ipa: "/fɪʃ/", step: "Grill sweet fish 🐟", img: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=400&q=80" },
+            { word: "rice", ipa: "/raɪs/", step: "Steam white rice 🍚", img: "https://images.unsplash.com/photo-1516684732162-798a0062be99?w=400&q=80" },
+            { word: "soup", ipa: "/suːp/", step: "Boil hot soup 🥣", img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=400&q=80" }
+        ],
+        medium: [
+            { word: "tomato", ipa: "/təˈmeɪ.toʊ/", step: "Slice fresh tomatoes 🍅", img: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=400&q=80" },
+            { word: "cheese", ipa: "/tʃiːz/", step: "Grate rich cheese 🧀", img: "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=400&q=80" },
+            { word: "chicken", ipa: "/ˈtʃɪk.ɪn/", step: "Deep-fry chicken 🍗", img: "https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=400&q=80" },
+            { word: "hamburger", ipa: "/ˈhæmˌbɝː.ɡɚ/", step: "Assemble hamburger 🍔", img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80" },
+            { word: "delicious", ipa: "/dɪˈlɪʃ.əs/", step: "Enjoy your meal 😋", img: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&q=80" }
+        ],
+        hard: [
+            { word: "spaghetti", ipa: "/spəˈɡet.i/", step: "Cook Italian spaghetti 🍝", img: "https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=400&q=80" },
+            { word: "croissant", ipa: "/kwɑːˈsɑːŋ/", step: "Bake French croissant 🥐", img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=400&q=80" },
+            { word: "ingredients", ipa: "/ɪnˈɡriː.di.ənts/", step: "Prepare all ingredients 🥗", img: "https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=400&q=80" },
+            { word: "masterpiece", ipa: "/ˈmæs.tɚ.piːs/", step: "Decorate the dish 🎨", img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80" },
+            { word: "bon appetit", ipa: "/ˌbɒn.æp.əˈtiː/", step: "Serve to Mama! ✨", img: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&q=80" }
+        ]
+    };
+
+    const passThresholds = { easy: 60, medium: 75, hard: 85 };
+
+    let playerName = "";
+    let currentLevel = "medium";
+    let activeRecipe = [];
+    let currentStep = 0;
+    let isListening = false;
+
+    function startGame() {
+        const nameInput = document.getElementById('player-name').value.trim();
+        playerName = nameInput !== "" ? nameInput : "Little Chef";
+        currentLevel = document.getElementById('difficulty-level').value;
+
+        activeRecipe = recipesData[currentLevel];
+        currentStep = 0;
+
+        document.getElementById('display-name').innerText = playerName;
+        const levelText = { easy: "Dễ", medium: "Trung Bình", hard: "Khó" };
+        document.getElementById('display-level').innerText = levelText[currentLevel];
+
+        document.getElementById('start-screen').style.display = "none";
+        document.getElementById('game-screen').style.display = "block";
+
+        loadStep();
+    }
+
+    function playSampleAudio() {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const wordToSpeak = activeRecipe[currentStep].word;
+            const utterance = new SpeechSynthesisUtterance(wordToSpeak);
+            utterance.lang = 'en-US'; 
+            utterance.rate = 0.85;
+            window.speechSynthesis.speak(utterance);
+        } else {
+            alert("Trình duyệt không hỗ trợ tính năng phát âm mẫu.");
+        }
+    }
+
+    // --- Thuật toán Levenshtein Distance cho Điểm số ---
+    function calculateSimilarity(str1, str2) {
+        const track = Array(str2.length + 1).fill(null).map(() => Array(str1.length + 1).fill(null));
+        for (let i = 0; i <= str1.length; i += 1) track[0][i] = i;
+        for (let j = 0; j <= str2.length; j += 1) track[j][0] = j;
+        for (let j = 1; j <= str2.length; j += 1) {
+            for (let i = 1; i <= str1.length; i += 1) {
+                const indicator = str1[i - 1] === str2[j - 1] ? 0 : 1;
+                track[j][i] = Math.min(
+                    track[j][i - 1] + 1,
+                    track[j - 1][i] + 1,
+                    track[j - 1][i - 1] + indicator
+                );
+            }
+        }
+        const distance = track[str2.length][str1.length];
+        const maxLength = Math.max(str1.length, str2.length);
+        if (maxLength === 0) return 100;
+        const similarity = ((maxLength - distance) / maxLength) * 100;
+        return Math.max(0, Math.round(similarity));
+    }
+
+    // --- HÀM MỚI: Phân tích & Highlight lỗi phát âm chi tiết ---
+    function analyzeErrors(targetStr, userStr) {
+        const target = targetStr.toLowerCase();
+        const user = userStr.toLowerCase();
+        
+        let highlightedHTML = "";
+        let missingChars = [];
+
+        for (let i = 0; i < target.length; i++) {
+            const char = target[i];
+            
+            // Nếu từ người chơi chứa ký tự này ở vị trí tương ứng
+            if (user[i] && user[i] === char) {
+                highlightedHTML += `<span class="char-correct">${char.toUpperCase()}</span>`;
+            } else if (user.includes(char)) { // Nếu đọc đúng chữ nhưng lệch vị trí
+                highlightedHTML += `<span class="char-correct">${char.toUpperCase()}</span>`;
+            } else { // Phát âm sai hoặc thiếu âm
+                highlightedHTML += `<span class="char-wrong">${char.toUpperCase()}</span>`;
+                missingChars.push(char.toUpperCase());
+            }
+        }
+
+        return {
+            html: highlightedHTML,
+            missing: missingChars
+        };
+    }
+
+    // --- Khởi tạo Speech Recognition ---
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition;
+
+    if (SpeechRecognition) {
+        recognition = new SpeechRecognition();
+        recognition.lang = 'en-US';
+        recognition.continuous = false;
+        recognition.interimResults = false;
+
+        recognition.onstart = () => {
+            isListening = true;
+            const btn = document.getElementById('mic-btn');
+            btn.innerText = "🎙️ MAMA ĐANG NGHE...";
+            btn.classList.add('listening');
+        };
+
+        recognition.onend = () => {
+            isListening = false;
+            const btn = document.getElementById('mic-btn');
+            btn.innerText = "🎤 BẮT ĐẦU ĐỌC";
+            btn.classList.remove('listening');
+        };
+
+        recognition.onresult = (event) => {
+            const spokenText = event.results[0][0].transcript.toLowerCase().trim();
+            const target = activeRecipe[currentStep].word.toLowerCase();
+            
+            document.getElementById('user-said').innerText = `"${spokenText}"`;
+            
+            const accuracy = calculateSimilarity(spokenText, target);
+            updateScoreUI(accuracy);
+
+            // Phân tích chi tiết âm sai
+            const analysis = analyzeErrors(target, spokenText);
+            document.getElementById('target-word').innerHTML = analysis.html;
+
+            const detailEl = document.getElementById('analysis-detail');
+            if (analysis.missing.length > 0 && accuracy < 100) {
+                detailEl.innerHTML = `<span style="color: #d63031;">⚠️ Bạn đang phát âm thiếu/sai âm: <b>${analysis.missing.join(', ')}</b></span>`;
+            } else {
+                detailEl.innerHTML = `<span style="color: #00b894;">✨ Phát âm rất rõ ràng!</span>`;
+            }
+
+            checkPronunciation(accuracy);
+        };
+
+        recognition.onerror = () => {
+            document.getElementById('mama-feedback').innerText = "Mama couldn't hear you, try again!";
+        };
+    } else {
+        alert("Trình duyệt không hỗ trợ Web Speech API. Vui lòng dùng Google Chrome!");
+    }
+
+    function loadStep() {
+        if (currentStep < activeRecipe.length) {
+            document.getElementById('step-title').innerText = activeRecipe[currentStep].step;
+            document.getElementById('target-word').innerText = activeRecipe[currentStep].word.toUpperCase();
+            document.getElementById('ipa-text').innerText = activeRecipe[currentStep].ipa;
+            document.getElementById('ingredient-img').src = activeRecipe[currentStep].img;
+            document.getElementById('audio-btn').style.display = "inline-block";
+            document.getElementById('ipa-text').style.display = "block";
+            document.getElementById('mic-btn').style.display = "block";
+            document.getElementById('instruction').innerText = `Cần đạt tối thiểu ${passThresholds[currentLevel]}% để vượt qua!`;
+            document.getElementById('analysis-detail').innerText = "";
+            document.getElementById('user-said').innerText = "...";
+            
+            updateScoreUI(0);
+            setTimeout(() => { playSampleAudio(); }, 400);
+
+        } else {
+            document.getElementById('step-title').innerText = `HOÀN THÀNH MÓN ĂN! 🎉`;
+            document.getElementById('target-word').innerText = `VICTORY!`;
+            document.getElementById('ipa-text').style.display = "none";
+            document.getElementById('ingredient-img').src = "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&q=80";
+            document.getElementById('instruction').innerText = `Tuyệt vời ${playerName}! Bạn đã vượt qua cấp độ ${currentLevel.toUpperCase()}!`;
+            document.getElementById('mic-btn').style.display = "none";
+            document.getElementById('audio-btn').style.display = "none";
+            document.getElementById('mama-feedback').innerText = "Even better than Mama! ✨";
+            document.getElementById('analysis-detail').innerText = "";
+
+            if(!document.getElementById('restart-btn')) {
+                const restartBtn = document.createElement('button');
+                restartBtn.id = 'restart-btn';
+                restartBtn.className = 'btn-restart';
+                restartBtn.innerText = '🔄 CHƠI LẠI / CHỌN MỨC ĐỘ KHÁC';
+                restartBtn.onclick = resetGame;
+                document.getElementById('game-screen').appendChild(restartBtn);
+            }
+        }
+    }
+
+    function toggleListening() {
+        if (!recognition) return;
+        if (isListening) {
+            recognition.stop();
+        } else {
+            recognition.start();
+        }
+    }
+
+    function updateScoreUI(percent) {
+        document.getElementById('accuracy-percent').innerText = `${percent}%`;
+        document.getElementById('score-bar').style.width = `${percent}%`;
+    }
+
+    function checkPronunciation(accuracy) {
+        const feedbackEl = document.getElementById('mama-feedback');
+        const required = passThresholds[currentLevel];
+        
+        if (accuracy >= required) {
+            feedbackEl.innerHTML = `<span style='color: #00b894;'>Even better than Mama! 🌟 (${accuracy}% - Đạt)</span>`;
+            setTimeout(() => {
+                currentStep++;
+                feedbackEl.innerText = "Chuẩn bị bước tiếp theo!";
+                loadStep();
+            }, 2500); // Tăng thời gian chờ lên 2.5s để người chơi kịp nhìn lỗi sai màu đỏ
+        } else {
+            feedbackEl.innerHTML = `<span style='color: #d63031;'>Don't worry! 💔 (Đạt ${accuracy}% / Cần ${required}%) - Thử lại nào!</span>`;
+        }
+    }
+
+    function resetGame() {
+        const restartBtn = document.getElementById('restart-btn');
+        if(restartBtn) restartBtn.remove();
+        document.getElementById('game-screen').style.display = "none";
+        document.getElementById('start-screen').style.display = "flex";
+    }
+</script>
+
+</body>
+</html>
